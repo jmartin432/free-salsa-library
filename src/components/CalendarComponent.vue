@@ -32,7 +32,6 @@ const desktopCalendarUrl = computed(() => {
 const mobileCalendarUrl = computed(() => {
 
     const src = 'Y180YjQ5YjIzYzU3YmE5ZmJmOTIxNmEyMmJjZTM5ZDM2ODdmOTlmMzI5ZmMxYzhlNzQ3ZTFiNWQ1OWY2ZGE4YmY0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20';
-    const height = 600;
     const color = '%23f09300'
     const wkst = 1;
     const ctz = 'America%2FLos_Angeles'
@@ -44,7 +43,7 @@ const mobileCalendarUrl = computed(() => {
     const showTz = 0;
 
     const base = `https://calendar.google.com/calendar/embed?src=${src}`
-    const otherParams = `&mode=${mode}&height=${height}&wkst=${wkst}&ctz=${ctz}&color=${color}`
+    const otherParams = `&mode=${mode}&wkst=${wkst}&ctz=${ctz}&color=${color}`
     const showParams = `&showTitle=${showTitle}&showTabs=${showTabs}&showPrint=${showPrint}&showCalendars=${showCalendars}&showTz=${showTz}`
 
     return `${base}${showParams}${otherParams}`
@@ -63,11 +62,11 @@ const mobileCalendarUrl = computed(() => {
         </div>
     
         <div id="desktop-calendar-iframe-container">
-            <iframe :src=desktopCalendarUrl style="border:solid 1px #777" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+            <iframe :src=desktopCalendarUrl frameborder="0" scrolling="no"></iframe>
         </div>
 
         <div id="mobile-calendar-iframe-container">
-            <iframe :src=mobileCalendarUrl style="border:solid 1px #777" width="800" height="600" frameborder="0" scrolling="no"></iframe>
+            <iframe :src=mobileCalendarUrl frameborder="0" scrolling="no"></iframe>
         </div>
 
         <div>
@@ -101,37 +100,31 @@ p {
 #desktop-calendar-iframe-container {
     position: relative;
     width: 100%;
-    height: 0;
-    padding-bottom: 75%;
-    overflow: hidden;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     display: block;
 }
 
 #desktop-calendar-iframe-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100%;
-    height: 100%;
+    height: 600px;
     border: solid 1px #777;
 }
 
 #mobile-calendar-iframe-container {
     position: relative;
     width: 100%;
-    height: 0;
-    padding-bottom: 75%;
-    overflow: hidden;
+    height: auto !important;
+    max-height: none !important;
+    overflow: visible !important;
     display: none;
 }
 
 #mobile-calendar-iframe-container iframe {
-    position: absolute;
-    top: 0;
-    left: 0;
     width: 100% !important;
     max-width: 100% !important;
-    height: 100%;
+    height: 400px;
     border: 0;
     border: solid 1px #777
 }
