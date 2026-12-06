@@ -6,12 +6,12 @@ import SvgLogoComponent from './SvgLogoComponent.vue'
 
 <template>
     <header>
-        <div class="title-container">
-            <div class="title-image-container">
-                <!-- <SvgLogoComponent /> -->
-                 <PngLogoComponent />
+        <div class="header-container">
+            <div class="header-image-container">
+                <SvgLogoComponent />
+                 <!-- <PngLogoComponent /> -->
             </div>
-            <div class="title-text-container">
+            <div class="header-text-container">
                 <h1>Free Salsa Library</h1>
                 <h2>Dance! Dance! Dance!</h2>
             </div>
@@ -35,7 +35,7 @@ header {
     border-bottom: 1px solid #000;
 }
 
-.title-container {
+.header-container {
     width: 100%;
     gap: 1rem;
     display: flex;
@@ -45,29 +45,7 @@ header {
     margin-bottom: 1rem;
 }
 
-.logo-svg {
-  width: 150px;
-  height: auto;
-  overflow: visible;
-}
-
-.ribbon-stroke {
-  fill: none;
-  stroke: #cf6bd6; /* Matches the purple/pink shade in your image */
-  stroke-width: 12;
-  stroke-linecap: round; /* Preserves the rounded ends shown in your image */
-  stroke-dasharray: 100;
-  stroke-dashoffset: 100;
-  animation: drawRibbon 1.8s cubic-bezier(0.65, 0, 0.35, 1) forwards;
-}
-
-@keyframes drawRibbon {
-  to {
-    stroke-dashoffset: 0;
-  }
-}
-
-.title-image-container {
+.header-image-container {
     padding: 1rem;
 }
 
@@ -76,25 +54,30 @@ img {
 }
 
 @media (max-width: 600px) {
-  .title-container {
-    flex-direction: column;
-  }
+    .header-container {
+        flex-direction: column;
+        gap: 0;
+    }
 
-  .title-image-container {
-    padding: .5rem;
-  }
+    .header-image-container {
+        padding: .5rem;
+    }
 
-  img {
-    width: 70px
-  }
+    .header-text-container {
+        text-align: center;
+    }
 
-  h1 {
-    font-size: 2rem;
-  }
+    img {
+        width: 70px
+    }
 
-  h2 {
-    font-size: 1.5rem;
-  }
+    h1 {
+        font-size: 2rem;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+    }
 }
 
 /* nav a {
