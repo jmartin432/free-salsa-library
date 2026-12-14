@@ -1,7 +1,8 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import AboutView from '../views/AboutView.vue'
-import ContactView from '../views/ContactView.vue'
-import HomeView from '../views/HomeView.vue'
+import AboutView from '@/views/AboutView.vue'
+import ContactView from '@/views/ContactView.vue'
+import HomeView from '@/views/HomeView.vue'
+import PrivacyPolicyView from '@/views/PrivacyPolicyView.vue'
 
 const router = createRouter({
   scrollBehavior(to, from, savedPosition) {
@@ -28,6 +29,11 @@ const router = createRouter({
     { 
       path: '/:pathMatch(.*)*', 
       redirect: '/' 
+    },
+    {
+      path: '/privacy-policy',
+      name: 'privacy-policy',
+      component: PrivacyPolicyView
     }
   ]
 })

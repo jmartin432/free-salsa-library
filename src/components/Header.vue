@@ -6,16 +6,17 @@ import SvgLogoComponent from './SvgLogoComponent.vue'
 
 <template>
     <header>
-        <div class="header-container">
+        <RouterLink to="/" class="header-container" aria-label="Home">
+    
             <div class="header-image-container">
                 <SvgLogoComponent />
-                 <!-- <PngLogoComponent /> -->
+                <!-- <PngLogoComponent /> -->
             </div>
             <div class="header-text-container">
                 <h1>Free Salsa Library</h1>
                 <h2>Dance! Dance! Dance!</h2>
             </div>
-        </div>
+        </RouterLink>
             <!-- <nav>
                 <RouterLink to="/">Content</RouterLink>
                 <RouterLink to="/about">About</RouterLink>
@@ -36,13 +37,14 @@ header {
 }
 
 .header-container {
-    width: 100%;
+    /* width: 100%; */
     gap: 1rem;
-    display: flex;
+    display: inline-flex;
     align-items: center;
     margin: 0 auto;
     justify-content: center;
     margin-bottom: 1rem;
+    text-decoration: none;
 }
 
 .header-image-container {
@@ -51,6 +53,23 @@ header {
 
 img {
     width: 125px;
+}
+
+h1 {
+    font-size: 4rem;
+    color: #000;
+    font-family: Oswald;
+    font-weight: 700;
+    /* text-shadow: 2px 2px 5px #D175CB88; */
+    margin: 0;
+}
+
+h2 {
+    font-size: 3rem;
+    color: #000;
+    font-family: Poppins;
+    font-weight: 400;
+    margin: 0;
 }
 
 @media (max-width: 600px) {
