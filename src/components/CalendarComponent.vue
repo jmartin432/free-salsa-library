@@ -80,8 +80,9 @@ const mobileCalendarUrl = computed(() => {
         <h3 id="calendar-header-title">Portland Salsa Events Calendar</h3>
 
         <div id="calendar-details" class="calendar-details-item">
-            <p id="calendar-details-text">This is a public calendar of Salsa events in the Portland, OR area.<br><br>
-                You can subscribe or contribute to the calendar at the bottom of the page.
+            <p id="calendar-details-text">
+                This is a public calendar of Salsa events in the Portland, OR area.<br><br>
+                Every Monday we send out a Salsa Events Newsletter. You can subscribe to it at the bottom of the page.
             </p>
         </div>
     
