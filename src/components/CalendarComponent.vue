@@ -3,15 +3,37 @@ import { computed } from 'vue';
 import SubscribeFormContainer from './SubscribeFormContainer.vue';
 
 const calendarUrl = "https://calendar.google.com/calendar/u/0?cid=Y180YjQ5YjIzYzU3YmE5ZmJmOTIxNmEyMmJjZTM5ZDM2ODdmOTlmMzI5ZmMxYzhlNzQ3ZTFiNWQ1OWY2ZGE4YmY0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20";
+
+const calendarIds = {
+    socials: {
+        src: 'c_4b49b23c57ba9fbf9216a22bce39d3687f99f329fc1c8e747e1b5d59f6da8bf4@group.calendar.google.com',
+        color: '#d175cb'
+    },
+    liveMusic: {
+        src: 'c_3ecc14b269cfad65426faccd5af51573d5091c3561c15ecafb61f4ade87b8884@group.calendar.google.com', 
+        color: '#75c6d1'
+    },
+    workshops: {
+        src: 'c_5092643965fd43cece1b423ef2a785e0bd8766e60a84943b682858f063102987@group.calendar.google.com',
+        color: '#77d175'
+    },
+    congresses: {
+        src: 'c_4121713180e88bd87154139d8601c9412590fb7ea27e603ca3b6763b1b404d11@group.calendar.google.com',
+        color: '#8675d1'
+    }
+}
+
 const eventFormUrl = "https://airtable.com/app9LkiiJl1SaYYnt/pagKc5as9NU85TaHJ/form"
 
 const calendarId = 'Y180YjQ5YjIzYzU3YmE5ZmJmOTIxNmEyMmJjZTM5ZDM2ODdmOTlmMzI5ZmMxYzhlNzQ3ZTFiNWQ1OWY2ZGE4YmY0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20';
 
 const desktopCalendarUrl = computed(() => {
 
-    const src = 'Y180YjQ5YjIzYzU3YmE5ZmJmOTIxNmEyMmJjZTM5ZDM2ODdmOTlmMzI5ZmMxYzhlNzQ3ZTFiNWQ1OWY2ZGE4YmY0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20';
+    const sources =  Object.values(calendarIds)
+        .map( cal => `src=${encodeURIComponent(cal.src)}&color=${encodeURIComponent(cal.color)}`)
+        .join('&')
+    
     const height = 600;
-    const color = '%23f09300'
     const wkst = 1;
     const ctz = 'America%2FLos_Angeles'
     const mode = 'MONTH'
@@ -21,8 +43,8 @@ const desktopCalendarUrl = computed(() => {
     const showCalendars = 0; //Hides the calendar dropdown
     const showTz = 0; //hides timezone
 
-    const base = `https://calendar.google.com/calendar/embed?src=${src}`
-    const otherParams = `&mode=${mode}&height=${height}&wkst=${wkst}&ctz=${ctz}&color=${color}`
+    const base = `https://calendar.google.com/calendar/embed?${sources}`
+    const otherParams = `&mode=${mode}&height=${height}&wkst=${wkst}&ctz=${ctz}`
     const showParams = `&showTitle=${showTitle}&showTabs=${showTabs}&showPrint=${showPrint}&showCalendars=${showCalendars}&showTz=${showTz}`
 
     return `${base}${showParams}${otherParams}`
@@ -31,8 +53,10 @@ const desktopCalendarUrl = computed(() => {
 
 const mobileCalendarUrl = computed(() => {
 
-    const src = 'Y180YjQ5YjIzYzU3YmE5ZmJmOTIxNmEyMmJjZTM5ZDM2ODdmOTlmMzI5ZmMxYzhlNzQ3ZTFiNWQ1OWY2ZGE4YmY0QGdyb3VwLmNhbGVuZGFyLmdvb2dsZS5jb20';
-    const color = '%23f09300'
+    const sources =  Object.values(calendarIds)
+        .map( cal => `src=${encodeURIComponent(cal.src)}&color=${encodeURIComponent(cal.color)}`)
+        .join('&')
+        
     const wkst = 1;
     const ctz = 'America%2FLos_Angeles'
     const mode = 'AGENDA'
@@ -42,8 +66,8 @@ const mobileCalendarUrl = computed(() => {
     const showCalendars = 0;
     const showTz = 0;
 
-    const base = `https://calendar.google.com/calendar/embed?src=${src}`
-    const otherParams = `&mode=${mode}&wkst=${wkst}&ctz=${ctz}&color=${color}`
+    const base = `https://calendar.google.com/calendar/embed?${sources}`
+    const otherParams = `&mode=${mode}&wkst=${wkst}&ctz=${ctz}`
     const showParams = `&showTitle=${showTitle}&showTabs=${showTabs}&showPrint=${showPrint}&showCalendars=${showCalendars}&showTz=${showTz}`
 
     return `${base}${showParams}${otherParams}`
