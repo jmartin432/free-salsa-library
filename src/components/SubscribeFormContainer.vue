@@ -104,45 +104,57 @@ const handleSubmit = async () => {
 </script>
 
 <template>
-  <form @submit.prevent="handleSubmit" class="contact-form">
+    <div>
+        <h3 id="calendar-header-title">Subscribe to the Weekly Events Newsletter</h3>
+    </div>
+    <form @submit.prevent="handleSubmit" class="contact-form">
 
-    <div id="name-inputs">
-        <div class="name-input-container">
-            <label for="firstName">First Name</label>
-            <input id="firstName" v-model.trim="form.firstName" type="text"/>
+        <div id="name-inputs">
+            <div class="name-input-container">
+                <label for="firstName">First Name</label>
+                <input id="firstName" v-model.trim="form.firstName" type="text"/>
+            </div>
+
+            <div class="name-input-container">
+                <label for="lastName">Last Name</label>
+                <input id="lastName" v-model.trim="form.lastName" type="text"/>
+            </div>    
         </div>
 
-        <div class="name-input-container">
-            <label for="lastName">Last Name</label>
-            <input id="lastName" v-model.trim="form.lastName" type="text"/>
-        </div>    
-    </div>
+        <div>
+        <label for="email"><span class="required">*</span> Email <span v-if="emailWarning" class="required">Please enter a valid email address.</span></label>
+        <input id="email" v-model.trim="form.email" type="email" required />
+        </div>
 
-    <div>
-      <label for="email"><span class="required">*</span> Email <span v-if="emailWarning" class="required">Please enter a valid email address.</span></label>
-      <input id="email" v-model.trim="form.email" type="email" required />
-    </div>
+        <!-- Hidden honeypot input to catch spam bots -->
+        <div class="honeypot" aria-hidden="true">
+        <label for="website">Website</label>
+        <input id="website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
+        </div>
 
-    <!-- Hidden honeypot input to catch spam bots -->
-    <div class="honeypot" aria-hidden="true">
-      <label for="website">Website</label>
-      <input id="website" v-model="form.website" type="text" tabindex="-1" autocomplete="off" />
-    </div>
+        <button type="submit" :disabled="isSubmitting">Submit</button>
 
-    <button type="submit" :disabled="isSubmitting">Submit</button>
-
-    <p v-if="submitStatus === 'SUBMITTING'">{{ submittingMessage }}</p>
-    <p v-if="submitStatus === 'CREATED'" class="success">{{ createdMessage }}</p>
-    <p v-if="submitStatus === 'UPDATED'" class="success">{{ updatedMessage }}</p>
-    <p v-if="submitStatus === 'ERROR'" class="error">
-      {{ errorMessage }}
-      <a :href="`mailto:${fallbackEmail}`">{{ fallbackEmail }}</a>
-    </p>
+        <p v-if="submitStatus === 'SUBMITTING'">{{ submittingMessage }}</p>
+        <p v-if="submitStatus === 'CREATED'" class="success">{{ createdMessage }}</p>
+        <p v-if="submitStatus === 'UPDATED'" class="success">{{ updatedMessage }}</p>
+        <p v-if="submitStatus === 'ERROR'" class="error">
+        {{ errorMessage }}
+            <a :href="`mailto:${fallbackEmail}`">{{ fallbackEmail }}</a>
+        </p>
 
   </form>
 </template>
 
 <style scoped>
+
+h3 {
+    text-align: center;
+    font-family: Poppins;
+    font-size: 2rem;
+    color: #000;
+    padding: 1rem;
+}
+
 .contact-form {
     display: flex;
     flex-direction: column;
@@ -217,5 +229,17 @@ button:active {
 
 .error {
     color: #b91c1c;
+}
+
+@media (max-width: 767px) {
+
+    h3 {
+        font-size: 1.65rem;
+    }
+
+    p, a {
+        font-size: 1rem;
+        line-height: 1.5rem;
+    }
 }
 </style>

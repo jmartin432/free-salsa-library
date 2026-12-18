@@ -93,13 +93,13 @@ const mobileCalendarUrl = computed(() => {
             <iframe :src=mobileCalendarUrl frameborder="0" scrolling="no"></iframe>
         </div>
 
-        <div>
+        <!-- <div>
             <p id="calendar-subscribe-details">
                 You can subscribe to this Google calendar by <a :href="calendarUrl" target="_blank">clicking here</a>.<br><br>
                 If you would like to add an event to the calendar, please use <a :href="eventFormUrl" target="_blank">this form</a>.<br><br>
                 You can subscribe to the weekly events newsletter below.
             </p>
-        </div>
+        </div> -->
         <div id="subscribe-container">
             <SubscribeFormContainer />
         </div>
