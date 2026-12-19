@@ -91,14 +91,14 @@ const handleSubmit = async () => {
                 throw new Error('Error Parsing Response Body')
             }
             console.log('Response Body: ', responseBody);
-            submitStatus.value = responseBody.status || 'ERROR'
+            submitStatus.value = response.ok ? 'SUBMITTED' : 'ERROR'
             resetForm()
             setSuccessTimeout()
         }
     } catch(err) {
         console.error('Form Submission Error:', err);
         fallbackEmail.value = `${emailParts[0]}@${emailParts[1]}.${emailParts[2]}`;
-        submitStatus.value = 'ERROR'
+        submitStatus.value = false
     } finally {}
 };
 </script>
@@ -135,8 +135,7 @@ const handleSubmit = async () => {
         <button type="submit" :disabled="isSubmitting">Submit</button>
 
         <p v-if="submitStatus === 'SUBMITTING'">{{ submittingMessage }}</p>
-        <p v-if="submitStatus === 'CREATED'" class="success">{{ createdMessage }}</p>
-        <p v-if="submitStatus === 'UPDATED'" class="success">{{ updatedMessage }}</p>
+        <p v-if="submitStatus === 'SUBMITTED'" class="success">{{ createdMessage }}</p>
         <p v-if="submitStatus === 'ERROR'" class="error">
         {{ errorMessage }}
             <a :href="`mailto:${fallbackEmail}`">{{ fallbackEmail }}</a>
