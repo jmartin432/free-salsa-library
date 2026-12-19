@@ -1,8 +1,7 @@
 <script setup>
 import { reactive, ref, computed } from 'vue';
 
-// Replace with your actual API Gateway Invoke URL + route
-const API_URL = 'https://vqunf4jiyg.execute-api.us-west-2.amazonaws.com/subscribe';
+const API_URL = 'https://vqunf4jiyg.execute-api.us-west-2.amazonaws.com/forms';
 
 const form = reactive({
     firstName: '',
@@ -63,6 +62,7 @@ const handleSubmit = async () => {
     try {
         // 2. Convert reactive object to application/x-www-form-urlencoded format
         const payload = new URLSearchParams({
+            form: 'subscribe',
             firstName: form.firstName,
             lastName: form.lastName,
             email: form.email
